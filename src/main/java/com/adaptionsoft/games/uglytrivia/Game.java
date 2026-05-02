@@ -41,26 +41,24 @@ public class Game {
         System.out.println(getPlayer() + " is the current player");
         System.out.println("They have rolled a " + roll);
 
-        if (getPlayer().inPenaltyBox) {
-            isGettingOutOfPenaltyBox = roll % 2 != 0;
+        if (failedGettingOutPenaltyBox(roll)) return;
 
-            if (isGettingOutOfPenaltyBox) {
-                System.out.println(getPlayer() + " is getting out of the penalty box");
-                getPlayer().addPlaces(roll);
+        getPlayer().addPlaces(roll);
 
-                System.out.println(getPlayer() + "'s new location is " + getPlayer().getPlaces());
-                System.out.println("The category is " + currentCategory());
-                askQuestion();
-            } else {
-                System.out.println(getPlayer() + " is not getting out of the penalty box");
-            }
+        System.out.println(getPlayer() + "'s new location is " + getPlayer().getPlaces());
+        System.out.println("The category is " + currentCategory());
+        askQuestion();
+    }
+
+    private boolean failedGettingOutPenaltyBox(int roll) {
+        isGettingOutOfPenaltyBox = roll % 2 != 0;
+        if (getPlayer().inPenaltyBox && isGettingOutOfPenaltyBox) {
+            System.out.println(getPlayer() + " is getting out of the penalty box");
         } else {
-            getPlayer().addPlaces(roll);
-
-            System.out.println(getPlayer() + "'s new location is " + getPlayer().getPlaces());
-            System.out.println("The category is " + currentCategory());
-            askQuestion();
+            System.out.println(getPlayer() + " is not getting out of the penalty box");
+            return true;
         }
+        return false;
     }
 
     private Player getPlayer() {
