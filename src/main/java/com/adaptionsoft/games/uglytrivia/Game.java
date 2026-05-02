@@ -88,7 +88,7 @@ public class Game {
     }
 
     private String currentCategory() {
-        int category = getPlayer().getPlaces() % 12;
+        int category = getPlayer().getPlaces() % 4;
         if (category == 0) return "Pop";
         if (category == 1) return "Science";
         if (category == 2) return "Sports";
