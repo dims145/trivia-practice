@@ -42,9 +42,9 @@ public class Game {
         System.out.println("They have rolled a " + roll);
 
         if (getPlayer().inPenaltyBox) {
-            if (roll % 2 != 0) {
-                isGettingOutOfPenaltyBox = true;
+            isGettingOutOfPenaltyBox = roll % 2 != 0;
 
+            if (isGettingOutOfPenaltyBox) {
                 System.out.println(getPlayer() + " is getting out of the penalty box");
                 getPlayer().addPlaces(roll);
 
@@ -53,9 +53,7 @@ public class Game {
                 askQuestion();
             } else {
                 System.out.println(getPlayer() + " is not getting out of the penalty box");
-                isGettingOutOfPenaltyBox = false;
             }
-
         } else {
             getPlayer().addPlaces(roll);
 
@@ -77,48 +75,43 @@ public class Game {
     }
 
     private String currentCategory() {
-        if (getPlayer().getPlaces() == 0) return "Pop";
-        if (getPlayer().getPlaces() == 1) return "Science";
-        if (getPlayer().getPlaces() == 2) return "Sports";
-        if (getPlayer().getPlaces() == 4) return "Pop";
-        if (getPlayer().getPlaces() == 5) return "Science";
-        if (getPlayer().getPlaces() == 6) return "Sports";
-        if (getPlayer().getPlaces() == 8) return "Pop";
-        if (getPlayer().getPlaces() == 9) return "Science";
-        if (getPlayer().getPlaces() == 10) return "Sports";
+        int category = getPlayer().getPlaces() % 12;
+        if (category == 0) return "Pop";
+        if (category == 1) return "Science";
+        if (category == 2) return "Sports";
         return "Rock";
     }
 
     public boolean wasCorrectlyAnswered() {
         if (getPlayer().inPenaltyBox) {
             if (isGettingOutOfPenaltyBox) {
-                System.out.println("Answer was correct!!!!");
                 getPlayer().purses++;
+                System.out.println("Answer was correct!!!!");
                 System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
 
                 boolean winner = didPlayerWin();
-                currentPlayer++;
-                if (currentPlayer == players.size()) currentPlayer = 0;
+                nextPlayer();
 
                 return winner;
             } else {
-                currentPlayer++;
-                if (currentPlayer == players.size()) currentPlayer = 0;
+                nextPlayer();
                 return true;
             }
-
         } else {
-
-            System.out.println("Answer was corrent!!!!");
             getPlayer().purses++;
+            System.out.println("Answer was corrent!!!!");
             System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
 
             boolean winner = didPlayerWin();
-            currentPlayer++;
-            if (currentPlayer == players.size()) currentPlayer = 0;
+            nextPlayer();
 
             return winner;
         }
+    }
+
+    private void nextPlayer() {
+        currentPlayer++;
+        currentPlayer %= players.size();
     }
 
     public boolean wrongAnswer() {
@@ -126,8 +119,7 @@ public class Game {
         System.out.println(getPlayer() + " was sent to the penalty box");
         getPlayer().inPenaltyBox = true;
 
-        currentPlayer++;
-        if (currentPlayer == players.size()) currentPlayer = 0;
+        nextPlayer();
         return true;
     }
 
