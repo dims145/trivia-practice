@@ -81,30 +81,19 @@ public class Game {
     }
 
     public boolean wasCorrectlyAnswered() {
-        if (getPlayer().inPenaltyBox) {
-            if (isGettingOutOfPenaltyBox) {
-                getPlayer().purses++;
-                System.out.println("Answer was correct!!!!");
-                System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
-
-                boolean winner = didPlayerWin();
-                nextPlayer();
-
-                return winner;
-            } else {
-                nextPlayer();
-                return true;
-            }
-        } else {
-            getPlayer().purses++;
-            System.out.println("Answer was corrent!!!!");
-            System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
-
-            boolean winner = didPlayerWin();
+        if (getPlayer().inPenaltyBox && !isGettingOutOfPenaltyBox) {
             nextPlayer();
-
-            return winner;
+            return true;
         }
+
+        getPlayer().purses++;
+        System.out.println("Answer was correct!!!!");
+        System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
+
+        boolean winner = didPlayerWin();
+        nextPlayer();
+
+        return winner;
     }
 
     private void nextPlayer() {
