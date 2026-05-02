@@ -48,28 +48,29 @@ public class Game {
         output.write(getCurrentPlayer() + " is the current player");
         output.write("They have rolled a " + roll);
 
-        if (getCurrentPlayer().inPenaltyBox) {
-            if (roll % 2 != 0) {
-                isGettingOutOfPenaltyBox = true;
+        if (failedGettingOutPenaltyBox(roll)) {
+            return;
+        }
 
-                output.write(getCurrentPlayer() + " is getting out of the penalty box");
-                getCurrentPlayer().addPlaces(roll);
+        getCurrentPlayer().addPlaces(roll);
 
-                output.write(
-                        getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
-                output.write("The category is " + currentCategory());
-                askQuestion();
-            } else {
-                output.write(getCurrentPlayer() + " is not getting out of the penalty box");
-                isGettingOutOfPenaltyBox = false;
-            }
+        output.write(getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
+        output.write("The category is " + currentCategory());
+        askQuestion();
+    }
 
+    private boolean failedGettingOutPenaltyBox(int roll) {
+        if (!getCurrentPlayer().inPenaltyBox) {
+            return false;
+        }
+
+        isGettingOutOfPenaltyBox = roll % 2 != 0;
+        if (isGettingOutOfPenaltyBox) {
+            output.write(getCurrentPlayer() + " is getting out of the penalty box");
+            return false;
         } else {
-            getCurrentPlayer().addPlaces(roll);
-
-            output.write(getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
-            output.write("The category is " + currentCategory());
-            askQuestion();
+            output.write(getCurrentPlayer() + " is not getting out of the penalty box");
+            return true;
         }
     }
 
