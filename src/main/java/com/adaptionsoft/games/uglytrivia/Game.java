@@ -68,7 +68,6 @@ public class Game {
             output.write(getPlayer() + " is getting out of the penalty box");
             return false;
         } else {
-            System.out.println(getPlayer() + " is not getting out of the penalty box");
             output.write(getPlayer() + " is not getting out of the penalty box");
             return true;
         }
@@ -104,7 +103,6 @@ public class Game {
         getPlayer().purses++;
         output.write("Answer was correct!!!!");
         output.write(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
-        System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
 
         boolean winner = didPlayerWin();
         nextPlayer();
