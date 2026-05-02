@@ -8,7 +8,7 @@ import com.adaptionsoft.games.uglytrivia.actor.Player;
 
 public class Game {
     private final Output output;
-    ArrayList<Player> playersMod = new ArrayList<>();
+    ArrayList<Player> players = new ArrayList<>();
 
     LinkedList<Object> popQuestions = new LinkedList<>();
     LinkedList<Object> scienceQuestions = new LinkedList<>();
@@ -33,14 +33,14 @@ public class Game {
     }
 
     public boolean isPlayable() {
-        return (playersMod.size() >= 2);
+        return (players.size() >= 2);
     }
 
     public boolean add(String playerName) {
-        playersMod.add(new Player(playerName));
+        players.add(new Player(playerName));
 
         output.write(playerName + " was added");
-        output.write("They are player number " + playersMod.size());
+        output.write("They are player number " + players.size());
         return true;
     }
 
@@ -75,7 +75,7 @@ public class Game {
     }
 
     private Player getCurrentPlayer() {
-        return playersMod.get(currentPlayer);
+        return players.get(currentPlayer);
     }
 
     private void askQuestion() {
@@ -88,15 +88,10 @@ public class Game {
     }
 
     private String currentCategory() {
-        if (getCurrentPlayer().places == 0) return "Pop";
-        if (getCurrentPlayer().places == 4) return "Pop";
-        if (getCurrentPlayer().places == 8) return "Pop";
-        if (getCurrentPlayer().places == 1) return "Science";
-        if (getCurrentPlayer().places == 5) return "Science";
-        if (getCurrentPlayer().places == 9) return "Science";
-        if (getCurrentPlayer().places == 2) return "Sports";
-        if (getCurrentPlayer().places == 6) return "Sports";
-        if (getCurrentPlayer().places == 10) return "Sports";
+        int category = getCurrentPlayer().places % 4;
+        if (category == 0) return "Pop";
+        if (category == 1) return "Science";
+        if (category == 2) return "Sports";
         return "Rock";
     }
 
@@ -113,12 +108,12 @@ public class Game {
 
                 boolean winner = didPlayerWin();
                 currentPlayer++;
-                if (currentPlayer == playersMod.size()) currentPlayer = 0;
+                if (currentPlayer == players.size()) currentPlayer = 0;
 
                 return winner;
             } else {
                 currentPlayer++;
-                if (currentPlayer == playersMod.size()) currentPlayer = 0;
+                if (currentPlayer == players.size()) currentPlayer = 0;
                 return true;
             }
 
@@ -131,7 +126,7 @@ public class Game {
 
             boolean winner = didPlayerWin();
             currentPlayer++;
-            if (currentPlayer == playersMod.size()) currentPlayer = 0;
+            if (currentPlayer == players.size()) currentPlayer = 0;
 
             return winner;
         }
@@ -143,7 +138,7 @@ public class Game {
         getCurrentPlayer().inPenaltyBox = true;
 
         currentPlayer++;
-        if (currentPlayer == playersMod.size()) currentPlayer = 0;
+        if (currentPlayer == players.size()) currentPlayer = 0;
         return true;
     }
 
