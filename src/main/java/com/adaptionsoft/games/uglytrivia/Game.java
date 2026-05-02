@@ -53,9 +53,7 @@ public class Game {
                 isGettingOutOfPenaltyBox = true;
 
                 output.write(getCurrentPlayer() + " is getting out of the penalty box");
-                getCurrentPlayer().places = getCurrentPlayer().places + roll;
-                if (getCurrentPlayer().places > 11)
-                    getCurrentPlayer().places = getCurrentPlayer().places - 12;
+                getCurrentPlayer().addPlaces(roll);
 
                 output.write(
                         getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
@@ -67,10 +65,7 @@ public class Game {
             }
 
         } else {
-
-            getCurrentPlayer().places = getCurrentPlayer().places + roll;
-            if (getCurrentPlayer().places > 11)
-                getCurrentPlayer().places = getCurrentPlayer().places - 12;
+            getCurrentPlayer().addPlaces(roll);
 
             output.write(getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
             output.write("The category is " + currentCategory());

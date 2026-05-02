@@ -10,6 +10,15 @@ public class Player {
         this.name = name;
     }
 
+    public void addPlaces(int roll) {
+        this.places += roll;
+        this.places %= 12;
+    }
+
+    public int getPlaces() {
+        return this.places;
+    }
+
     public String toString() {
         return name;
     }
