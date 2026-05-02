@@ -10,10 +10,10 @@ public class Game {
     private final Output output;
     ArrayList<Player> players = new ArrayList<>();
 
-    LinkedList<Object> popQuestions = new LinkedList<>();
-    LinkedList<Object> scienceQuestions = new LinkedList<>();
-    LinkedList<Object> sportsQuestions = new LinkedList<>();
-    LinkedList<Object> rockQuestions = new LinkedList<>();
+    LinkedList<String> popQuestions = new LinkedList<>();
+    LinkedList<String> scienceQuestions = new LinkedList<>();
+    LinkedList<String> sportsQuestions = new LinkedList<>();
+    LinkedList<String> rockQuestions = new LinkedList<>();
 
     int currentPlayer = 0;
     boolean isGettingOutOfPenaltyBox;
@@ -24,10 +24,14 @@ public class Game {
 
     public Game(Output output) {
         this.output = output;
+        initializeQuestions();
+    }
+
+    private void initializeQuestions() {
         for (int i = 0; i < 50; i++) {
             popQuestions.addLast("Pop Question " + i);
-            scienceQuestions.addLast(("Science Question " + i));
-            sportsQuestions.addLast(("Sports Question " + i));
+            scienceQuestions.addLast("Science Question " + i);
+            sportsQuestions.addLast("Sports Question " + i);
             rockQuestions.addLast("Rock Question " + i);
         }
     }
@@ -55,8 +59,8 @@ public class Game {
         getCurrentPlayer().addPlaces(roll);
 
         output.write(getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
-        output.write("The category is " + currentCategory());
-        askQuestion();
+        output.write("The category is " + currentCategory(getCurrentPlayer().places));
+        askQuestion(getCurrentPlayer().places);
     }
 
     private boolean failedGettingOutPenaltyBox(int roll) {
@@ -78,17 +82,19 @@ public class Game {
         return players.get(currentPlayer);
     }
 
-    private void askQuestion() {
-        if (currentCategory().equals("Pop")) output.write((String) popQuestions.removeFirst());
-        if (currentCategory().equals("Science"))
-            output.write((String) scienceQuestions.removeFirst());
-        if (currentCategory().equals("Sports"))
-            output.write((String) sportsQuestions.removeFirst());
-        if (currentCategory().equals("Rock")) output.write((String) rockQuestions.removeFirst());
+    private void askQuestion(int places) {
+        String question = "";
+
+        if (currentCategory(places).equals("Pop")) question = popQuestions.removeFirst();
+        if (currentCategory(places).equals("Science")) question = scienceQuestions.removeFirst();
+        if (currentCategory(places).equals("Sports")) question = sportsQuestions.removeFirst();
+        if (currentCategory(places).equals("Rock")) question = rockQuestions.removeFirst();
+
+        output.write(question);
     }
 
-    private String currentCategory() {
-        int category = getCurrentPlayer().places % 4;
+    private String currentCategory(int places) {
+        int category = places % 4;
         if (category == 0) return "Pop";
         if (category == 1) return "Science";
         if (category == 2) return "Sports";
@@ -114,8 +120,8 @@ public class Game {
     }
 
     private boolean isWinner() {
-        output.write("Answer was correct!!!!");
         getCurrentPlayer().purses++;
+        output.write("Answer was correct!!!!");
         output.write(getCurrentPlayer() + " now has " + getCurrentPlayer().purses + " Gold Coins.");
 
         boolean winner = didPlayerWin();
