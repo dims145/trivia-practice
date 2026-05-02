@@ -8,7 +8,7 @@ public class Game {
     private final Output output;
     ArrayList<Player> players = new ArrayList<>();
 
-    Questions questions;
+    Trivia trivia;
 
     int currentPlayer = 0;
     boolean isGettingOutOfPenaltyBox;
@@ -19,7 +19,7 @@ public class Game {
 
     public Game(Output output) {
         this.output = output;
-        questions = new Questions();
+        trivia = new Trivia();
     }
 
     public boolean isPlayable() {
@@ -45,8 +45,8 @@ public class Game {
         getCurrentPlayer().addPlaces(roll);
 
         output.write(getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
-        output.write("The category is " + questions.currentCategory(getCurrentPlayer().places));
-        output.write(questions.askQuestion(getCurrentPlayer().places));
+        output.write("The category is " + trivia.currentCategory(getCurrentPlayer().places));
+        output.write(trivia.askQuestion(getCurrentPlayer().places));
     }
 
     private boolean failedGettingOutPenaltyBox(int roll) {
