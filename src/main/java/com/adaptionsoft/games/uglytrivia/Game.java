@@ -38,7 +38,7 @@ public class Game {
     }
 
     public boolean add(String playerName) {
-        players.add(new Player());
+        players.add(new Player(playerName));
 
         output.write(playerName + " was added");
         output.write("They are player number " + players.size());
@@ -59,15 +59,19 @@ public class Game {
     }
 
     private boolean failedGettingOutPenaltyBox(int roll) {
+        if (!getPlayer().inPenaltyBox) {
+            return false;
+        }
+
         isGettingOutOfPenaltyBox = roll % 2 != 0;
-        if (getPlayer().inPenaltyBox && isGettingOutOfPenaltyBox) {
+        if (isGettingOutOfPenaltyBox) {
             output.write(getPlayer() + " is getting out of the penalty box");
+            return false;
         } else {
             System.out.println(getPlayer() + " is not getting out of the penalty box");
             output.write(getPlayer() + " is not getting out of the penalty box");
             return true;
         }
-        return false;
     }
 
     private Player getPlayer() {
