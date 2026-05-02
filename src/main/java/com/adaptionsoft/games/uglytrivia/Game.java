@@ -1,19 +1,14 @@
 package com.adaptionsoft.games.uglytrivia;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import com.adaptionsoft.games.trivia.Output;
 import com.adaptionsoft.games.trivia.ConsoleOutput;
-import com.adaptionsoft.games.uglytrivia.actor.Player;
 
 public class Game {
     private final Output output;
     ArrayList<Player> players = new ArrayList<>();
 
-    LinkedList<String> popQuestions = new LinkedList<>();
-    LinkedList<String> scienceQuestions = new LinkedList<>();
-    LinkedList<String> sportsQuestions = new LinkedList<>();
-    LinkedList<String> rockQuestions = new LinkedList<>();
+    Questions questions;
 
     int currentPlayer = 0;
     boolean isGettingOutOfPenaltyBox;
@@ -24,16 +19,7 @@ public class Game {
 
     public Game(Output output) {
         this.output = output;
-        initializeQuestions();
-    }
-
-    private void initializeQuestions() {
-        for (int i = 0; i < 50; i++) {
-            popQuestions.addLast("Pop Question " + i);
-            scienceQuestions.addLast("Science Question " + i);
-            sportsQuestions.addLast("Sports Question " + i);
-            rockQuestions.addLast("Rock Question " + i);
-        }
+        questions = new Questions();
     }
 
     public boolean isPlayable() {
@@ -59,8 +45,8 @@ public class Game {
         getCurrentPlayer().addPlaces(roll);
 
         output.write(getCurrentPlayer() + "'s new location is " + getCurrentPlayer().places);
-        output.write("The category is " + currentCategory(getCurrentPlayer().places));
-        askQuestion(getCurrentPlayer().places);
+        output.write("The category is " + questions.currentCategory(getCurrentPlayer().places));
+        output.write(questions.askQuestion(getCurrentPlayer().places));
     }
 
     private boolean failedGettingOutPenaltyBox(int roll) {
@@ -80,25 +66,6 @@ public class Game {
 
     private Player getCurrentPlayer() {
         return players.get(currentPlayer);
-    }
-
-    private void askQuestion(int places) {
-        String question = "";
-
-        if (currentCategory(places).equals("Pop")) question = popQuestions.removeFirst();
-        if (currentCategory(places).equals("Science")) question = scienceQuestions.removeFirst();
-        if (currentCategory(places).equals("Sports")) question = sportsQuestions.removeFirst();
-        if (currentCategory(places).equals("Rock")) question = rockQuestions.removeFirst();
-
-        output.write(question);
-    }
-
-    private String currentCategory(int places) {
-        int category = places % 4;
-        if (category == 0) return "Pop";
-        if (category == 1) return "Science";
-        if (category == 2) return "Sports";
-        return "Rock";
     }
 
     public boolean wasCorrectlyAnswered() {

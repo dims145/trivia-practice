@@ -1,4 +1,4 @@
-package com.adaptionsoft.games.uglytrivia.actor;
+package com.adaptionsoft.games.uglytrivia;
 
 public class Player {
     public String name;
