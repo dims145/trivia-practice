@@ -1,7 +1,16 @@
 package com.adaptionsoft.games.uglytrivia.actor;
 
 public class Player {
-    public int places;
-    public int purses;
-    public boolean inPenaltyBox;
+    private int places = 0;
+    public int purses = 0;
+    public boolean inPenaltyBox = false;
+
+    public void addPlaces(int num) {
+        places += num;
+        places %= 12;
+    }
+
+    public int getPlaces() {
+        return places;
+    }
 }
