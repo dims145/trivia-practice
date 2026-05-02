@@ -4,8 +4,11 @@ import com.adaptionsoft.games.uglytrivia.actor.Player;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import com.adaptionsoft.games.trivia.Output;
+import com.adaptionsoft.games.trivia.ConsoleOutput;
 
 public class Game {
+    private final Output output;
     ArrayList<Player> players = new ArrayList<>();
 
     LinkedList<Object> popQuestions = new LinkedList<>();
@@ -17,6 +20,11 @@ public class Game {
     boolean isGettingOutOfPenaltyBox;
 
     public Game() {
+        this(new ConsoleOutput());
+    }
+
+    public Game(Output output) {
+        this.output = output;
         for (int i = 0; i < 50; i++) {
             popQuestions.addLast("Pop Question " + i);
             scienceQuestions.addLast(("Science Question " + i));
@@ -32,30 +40,31 @@ public class Game {
     public boolean add(String playerName) {
         players.add(new Player());
 
-        System.out.println(playerName + " was added");
-        System.out.println("They are player number " + players.size());
+        output.write(playerName + " was added");
+        output.write("They are player number " + players.size());
         return true;
     }
 
     public void roll(int roll) {
-        System.out.println(getPlayer() + " is the current player");
-        System.out.println("They have rolled a " + roll);
+        output.write(getPlayer() + " is the current player");
+        output.write("They have rolled a " + roll);
 
         if (failedGettingOutPenaltyBox(roll)) return;
 
         getPlayer().addPlaces(roll);
 
-        System.out.println(getPlayer() + "'s new location is " + getPlayer().getPlaces());
-        System.out.println("The category is " + currentCategory());
+        output.write(getPlayer() + "'s new location is " + getPlayer().getPlaces());
+        output.write("The category is " + currentCategory());
         askQuestion();
     }
 
     private boolean failedGettingOutPenaltyBox(int roll) {
         isGettingOutOfPenaltyBox = roll % 2 != 0;
         if (getPlayer().inPenaltyBox && isGettingOutOfPenaltyBox) {
-            System.out.println(getPlayer() + " is getting out of the penalty box");
+            output.write(getPlayer() + " is getting out of the penalty box");
         } else {
             System.out.println(getPlayer() + " is not getting out of the penalty box");
+            output.write(getPlayer() + " is not getting out of the penalty box");
             return true;
         }
         return false;
@@ -66,10 +75,12 @@ public class Game {
     }
 
     private void askQuestion() {
-        if (currentCategory().equals("Pop")) System.out.println(popQuestions.removeFirst());
-        if (currentCategory().equals("Science")) System.out.println(scienceQuestions.removeFirst());
-        if (currentCategory().equals("Sports")) System.out.println(sportsQuestions.removeFirst());
-        if (currentCategory().equals("Rock")) System.out.println(rockQuestions.removeFirst());
+        if (currentCategory().equals("Pop")) output.write((String) popQuestions.removeFirst());
+        if (currentCategory().equals("Science"))
+            output.write((String) scienceQuestions.removeFirst());
+        if (currentCategory().equals("Sports"))
+            output.write((String) sportsQuestions.removeFirst());
+        if (currentCategory().equals("Rock")) output.write((String) rockQuestions.removeFirst());
     }
 
     private String currentCategory() {
@@ -87,7 +98,8 @@ public class Game {
         }
 
         getPlayer().purses++;
-        System.out.println("Answer was correct!!!!");
+        output.write("Answer was correct!!!!");
+        output.write(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
         System.out.println(getPlayer() + " now has " + getPlayer().purses + " Gold Coins.");
 
         boolean winner = didPlayerWin();
@@ -102,8 +114,8 @@ public class Game {
     }
 
     public boolean wrongAnswer() {
-        System.out.println("Question was incorrectly answered");
-        System.out.println(getPlayer() + " was sent to the penalty box");
+        output.write("Question was incorrectly answered");
+        output.write(getPlayer() + " was sent to the penalty box");
         getPlayer().inPenaltyBox = true;
 
         nextPlayer();
